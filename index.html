@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>baksich — досье</title>
+<style>
+  :root{
+    --cream:#fbf4ea;--paper:#fffdf9;--wine:#7b1e3b;--wine-dk:#4d0f24;--rose:#c64a6e;
+    --gold:#b8860b;--gold-lt:#dcae4e;--ink:#2a1a1f;--ink-dim:#7c6a6f;--line:#ecdcc8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--cream);color:var(--ink);font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px 90px}
+
+  /* reveal-on-scroll flourish */
+  .rv{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* HERO with animated gradient + floating emoji */
+  .hero{position:relative;overflow:hidden;border-radius:0 0 30px 30px;color:#fbeede;padding:78px 40px 60px;margin-bottom:20px;
+    background:linear-gradient(125deg,#9a2747,#7b1e3b,#4d0f24,#8e2350);background-size:300% 300%;animation:flow 16s ease infinite;box-shadow:0 26px 64px rgba(77,15,36,.32)}
+  @keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .floaty{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .floaty span{position:absolute;font-size:46px;opacity:.13;animation:float 9s ease-in-out infinite}
+  .floaty span:nth-child(1){left:6%;top:18%;animation-delay:0s}
+  .floaty span:nth-child(2){right:10%;top:12%;font-size:70px;animation-delay:1.5s}
+  .floaty span:nth-child(3){right:24%;bottom:14%;animation-delay:3s}
+  .floaty span:nth-child(4){left:18%;bottom:10%;font-size:60px;animation-delay:2.2s}
+  .floaty span:nth-child(5){right:44%;top:40%;animation-delay:4s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-18px) rotate(6deg)}}
+  .kicker{font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold-lt);margin-bottom:20px;position:relative}
+  .hero h1{font-size:clamp(48px,10vw,96px);line-height:.92;font-weight:700;letter-spacing:-.02em;position:relative}
+  .hero h1 .hand{display:block;font-size:.26em;letter-spacing:.02em;color:#e9c9a9;margin-top:16px;font-family:Inter,sans-serif;font-weight:500}
+  .tagline{margin-top:26px;font-size:clamp(18px,2.6vw,24px);max-width:60ch;color:#f4dccb;font-style:italic;position:relative}
+  .heroStats{margin-top:38px;display:flex;flex-wrap:wrap;gap:13px;position:relative}
+  .chipStat{background:rgba(255,255,255,.10);border:1px solid rgba(220,174,78,.45);border-radius:999px;padding:9px 18px;font-size:14px}
+  .chipStat b{color:var(--gold-lt)}
+
+  /* sticky mini-nav */
+  nav.toc{position:sticky;top:0;z-index:5;background:rgba(251,244,234,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:18px;flex-wrap:wrap;padding:12px 22px;margin-bottom:10px;font-size:13px}
+  nav.toc a{color:var(--ink-dim);text-decoration:none;white-space:nowrap}
+  nav.toc a:hover{color:var(--wine)}
+
+  section{margin:56px 0;scroll-margin-top:60px}
+  .sub{color:var(--gold);font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+  h2{font-size:clamp(28px,4.4vw,42px);font-weight:700;letter-spacing:-.01em;margin-bottom:18px}
+  h2 .em{color:var(--wine)}
+  p{margin-bottom:16px;font-size:17px} p.lead{font-size:21px;color:var(--wine-dk)}
+
+  .grid{display:grid;gap:18px} .cols2{grid-template-columns:1fr 1fr} .cols3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:680px){.cols2,.cols3{grid-template-columns:1fr}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:0 6px 22px rgba(123,30,59,.05);transition:.22s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(123,30,59,.12)}
+  .card .ic{font-size:28px;margin-bottom:10px} .card h3{font-size:20px;margin-bottom:8px;color:var(--wine)}
+
+  blockquote{position:relative;background:linear-gradient(180deg,#fff7ee,#fdecdc);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:18px 22px;margin:0 0 16px;font-size:18px;color:var(--wine-dk)}
+  blockquote cite{display:block;margin-top:10px;font-style:normal;font-size:12px;letter-spacing:.1em;color:var(--ink-dim)}
+  .quotes{columns:2;column-gap:18px} .quotes blockquote{break-inside:avoid}
+  @media(max-width:680px){.quotes{columns:1}}
+
+  .tags{display:flex;flex-wrap:wrap;gap:10px}
+  .tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--wine);transition:.18s}
+  .tag:hover{background:var(--wine);color:#fff;transform:translateY(-2px)}
+
+  /* word cloud */
+  .cloud{line-height:2.4;text-align:center;padding:8px 0}
+  .cloud .w{display:inline-block;margin:0 8px;color:var(--wine);font-family:Georgia,serif;transition:.18s}
+  .cloud .w:hover{color:var(--rose);transform:scale(1.12)}
+  .w1{font-size:16px;opacity:.6} .w2{font-size:21px;opacity:.72} .w3{font-size:28px;opacity:.84} .w4{font-size:37px} .w5{font-size:50px;color:var(--rose)}
+  .emojis{font-size:32px;letter-spacing:8px;text-align:center;margin-top:16px}
+
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+  .stat .num{font-size:30px;font-weight:700;color:var(--wine)} .stat .num.serif{font-style:italic}
+  .stat .lbl{margin-top:6px;font-size:13px;color:var(--ink-dim)}
+
+  .chart{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 22px 16px;margin-top:18px}
+  .bars{display:flex;align-items:flex-end;gap:4px;height:190px}
+  .bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+  .bcount{font-size:9px;color:var(--ink-dim);margin-bottom:3px;opacity:0;transition:.2s}
+  .bar:hover .bcount{opacity:1}
+  .barfill{width:100%;height:var(--h);background:linear-gradient(180deg,var(--gold-lt),var(--rose),var(--wine));border-radius:5px 5px 0 0;min-height:2px;transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .barlbl{font-size:9px;color:var(--ink-dim);margin-top:6px}
+  .chartcap{font-size:13px;color:var(--ink-dim);margin-top:12px;text-align:center}
+  .wk{display:flex;gap:10px;margin-top:16px}
+  .wk .day{flex:1;text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 6px;font-size:13px;color:var(--ink-dim)}
+  .wk .day b{display:block;font-size:20px;color:var(--wine)}
+
+  footer{margin-top:72px;padding-top:26px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-dim);text-align:center}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="floaty"><span>🥀</span><span>💎</span><span>🔥</span><span>🤞🏻</span><span>😎</span></div>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="kicker">Аналитическое досье · Telegram</div>
+    <h1 class="serif">baksich<span class="hand">@baksiich · чат «лохи и нищеброды»</span></h1>
+    <p class="tagline">Быстрая, дерзкая и очень «здесь и сейчас» — между оливковым маслом, цветом волос и ливано-украинскими корнями.</p>
+    <div class="heroStats">
+      <span class="chipStat"><b>900</b> сообщений</span>
+      <span class="chipStat">за <b>~22 часа</b></span>
+      <span class="chipStat">в среднем <b>27</b> символов</span>
+      <span class="chipStat">пик в <b>22:00</b></span>
+      <span class="chipStat"><b>49%</b> — ответы</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#rez">Резюме</a><a href="#temy">Темы</a><a href="#gastro">Гастрономия</a>
+  <a href="#estet">Эстетика</a><a href="#korni">Корни</a><a href="#byt">Быт</a>
+  <a href="#popc">Поп-культура</a><a href="#lex">Лексикон</a><a href="#style">Стиль</a>
+  <a href="#cit">Цитаты</a><a href="#act">Активность</a><a href="#verd">Вердикт</a>
+</nav>
+
+<div class="wrap">
+
+  <section id="rez" class="rv"><div class="sub">01 — Резюме</div>
+    <h2>Кто это <span class="em serif">в общих чертах</span></h2>
+    <p class="lead">Человек живого, реактивного чата: почти тысяча коротких реплик за неполные двое суток, и почти половина из них — ответы кому-то.</p>
+    <p>Говорит быстро и эмоционально, мысль рубит на короткие сообщения. За потоком — узнаваемый набор тем: еда и питание, внешность и уход за собой, семья и происхождение, здоровье и быт. Вкусы чёткие, мнение высказывает прямо и без церемоний.</p>
+  </section>
+
+  <section id="temy" class="rv"><div class="sub">02 — Орбита тем</div>
+    <h2>Вокруг чего <span class="em serif">всё крутится</span></h2>
+    <div class="tags" style="margin-bottom:20px">
+      <span class="tag">🫒 Гастрономия</span><span class="tag">💇 Волосы и уход</span><span class="tag">🌍 Корни и семья</span>
+      <span class="tag">🧘 Здоровье</span><span class="tag">🎬 Поп-культура</span><span class="tag">🚕 Быт и переезды</span><span class="tag">⚖️ Учёба на юриста</span>
+    </div>
+    <div class="grid cols3">
+      <div class="card"><div class="ic">🫒</div><h3>Стол</h3><p>Средиземноморская кухня, оливковое масло, кето, домашние торты. Гастрономия — сквозная тема.</p></div>
+      <div class="card"><div class="ic">💇</div><h3>Внешность</h3><p>Цвет волос, уход, косметология. К внешности — как к проекту, который можно настраивать.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>Идентичность</h3><p>Ливано-украинские корни, семья, происхождение — то, к чему возвращается снова и снова.</p></div>
+    </div>
+  </section>
+
+  <section id="gastro" class="rv"><div class="sub">03 — Гастрономический манифест</div>
+    <h2>Еда как <span class="em serif">отдельная религия</span></h2>
+    <p>Кулинарная линия — одна из самых плотных. Тут и ритуал оливкового масла («ложку утром, врач-кардиолог советовал»), и кето отца с 2020 года, и поиск «настоящего» масла вместо магазинного, и любимый торт «битое стекло», и фалафель с болоньезе. И фирменный экзистенциальный вопрос — про морковку в покупном оливье.</p>
+    <div class="grid cols2">
+      <div class="card"><h3>🫒 Масло как наследие</h3><p>«У меня бабушка в ливане делает свое масло, вкус отличается от нашего» — еда напрямую сшита с корнями.</p></div>
+      <div class="card"><h3>🍰 Сладкая слабость</h3><p>«Мой любимый торт самый это битое стекло». Домашнее ценит выше покупного.</p></div>
+    </div>
+  </section>
+
+  <section id="estet" class="rv"><div class="sub">04 — Эстетика и волосы</div>
+    <h2>Внешность <span class="em serif">как проект</span></h2>
+    <p>Отдельный сюжет — волосы и уход. Вердикт вынесен: «надоел черный цвет волос тупо у всех», «нет, блонд рили лучше». Рассуждает о том, что чёрный «утяжеляет лицо», о косметологии и о том, что одна процедура надёжнее, чем «укладки и ноготки на месяц». Внешность для неё — управляемая величина, а не данность.</p>
+  </section>
+
+  <section id="korni" class="rv"><div class="sub">05 — Корни и семья</div>
+    <h2>Откуда она <span class="em serif">родом</span></h2>
+    <div class="grid cols2">
+      <div class="card"><div class="ic">🌍</div><h3>Смешанные корни</h3><p>Папа — араб со Среднего Востока, мама — украинка («мама тож метиска»). «Ливан горная страна» — говорит со знанием.</p></div>
+      <div class="card"><div class="ic">👨‍👩‍👧</div><h3>Семья рядом</h3><p>Бабушка в Ливане делает масло, папа годами на кето, в роду — якутские нотки. Семья постоянно в кадре.</p></div>
+    </div>
+  </section>
+
+  <section id="byt" class="rv"><div class="sub">06 — Быт и география</div>
+    <h2>Жизнь <span class="em serif">на два города</span></h2>
+    <p>Бытовая канва прописана честно: жизнь между Киевом и Белой Церковью, переезды по обстоятельствам момента, аренда, такси (вызывает даже «на 800 метров», а «52 гривны за 2 км» — «скидочка»). На фоне — учёба: скоро диплом юриста и планы на работу в посольстве.</p>
+  </section>
+
+  <section id="popc" class="rv"><div class="sub">07 — Поп-культура</div>
+    <h2>Что в <span class="em serif">плейлисте и ленте</span></h2>
+    <div class="tags">
+      <span class="tag">📖 «Мастер и Маргарита»</span><span class="tag">🎤 Сюзанна × Мальбэк</span>
+      <span class="tag">💅 Собчак «роковая»</span><span class="tag">🎮 Дота</span><span class="tag">🎵 TikTok-треки</span>
+    </div>
+    <p style="margin-top:16px">Смотрит «Мастера и Маргариту» под курицу-гриль, ждёт выхода трека из TikTok, ценит Сюзанну с Мальбэк «как личность» и не прочь зарубиться в доту. Вкус — между поп-культурой и лёгким снобизмом.</p>
+  </section>
+
+  <section id="lex" class="rv"><div class="sub">08 — Лексикон</div>
+    <h2>Как звучит <span class="em serif">её речь</span></h2>
+    <p>Разговорный регистр на максималках: сокращения, сленг и фирменные эмодзи-росчерки. Чем крупнее слово — тем чаще оно в потоке.</p>
+    <div class="cloud"><span class="w w5">щас</span> <span class="w w4">норм</span> <span class="w w4">рили</span> <span class="w w4">прям</span> <span class="w w3">втф</span> <span class="w w3">тож</span> <span class="w w3">ток</span> <span class="w w2">кайф</span> <span class="w w4">масло</span> <span class="w w3">оливье</span> <span class="w w3">торт</span> <span class="w w3">волосы</span> <span class="w w3">блонд</span> <span class="w w4">ливан</span> <span class="w w3">папа</span> <span class="w w2">мама</span> <span class="w w2">йога</span> <span class="w w3">фотки</span> <span class="w w3">нравится</span> <span class="w w3">красивая</span> <span class="w w3">парень</span> <span class="w w2">тема</span> <span class="w w2">буквально</span> <span class="w w2">базе</span></div>
+    <div class="emojis">🥀 💎 🔥 🤞🏻 😎 😏 🫣 🫂 💅</div>
+  </section>
+
+  <section id="style" class="rv"><div class="sub">09 — Стиль общения</div>
+    <h2>Манера <span class="em serif">вести диалог</span></h2>
+    <div class="grid cols3">
+      <div class="card"><h3>Темп</h3><p>Реплики по ~27 символов, очередями. Не монологи — мгновенная реакция, 49% это ответы.</p></div>
+      <div class="card"><h3>Тон</h3><p>Прямая и уверенная, с иронией. Мнение подаёт как факт и охотно отстаивает.</p></div>
+      <div class="card"><h3>Время</h3><p>Вечерне-ночной человек: разгоняется к 22:00, прихватывает и полночь.</p></div>
+    </div>
+    <blockquote class="serif" style="margin-top:18px">мы хоть и не богаты но кайфуем с ним как депутаты😎<cite>27 мая 2026</cite></blockquote>
+  </section>
+
+  <section id="cit" class="rv"><div class="sub">10 — Характерные цитаты</div>
+    <h2>Прямая <span class="em serif">речь</span></h2>
+    <div class="quotes">
+      <blockquote>у меня бабушка в ливане делает свое масло, вкус отличается от нашего<cite>28 мая</cite></blockquote>
+      <blockquote>почему в покупнои оливье кладут морковку. просто за что<cite>27 мая</cite></blockquote>
+      <blockquote>мой любимый торт самый это битое стекло<cite>28 мая</cite></blockquote>
+      <blockquote>кота называю рыжик пыжик<cite>27 мая</cite></blockquote>
+      <blockquote>надоел черный цвет волос тупо у всех … нет, блонд рили лучше<cite>28 мая</cite></blockquote>
+      <blockquote>я хожу на йогу и с парнем много гуляю<cite>28 мая</cite></blockquote>
+      <blockquote>ливан горная страна<cite>28 мая</cite></blockquote>
+      <blockquote>я обнаглевшая такси даже 800 метров заказываю<cite>28 мая</cite></blockquote>
+    </div>
+  </section>
+
+  <section id="act" class="rv"><div class="sub">11 — Активность</div>
+    <h2>Когда и <span class="em serif">сколько</span></h2>
+    <div class="grid cols3">
+      <div class="stat"><div class="num">900</div><div class="lbl">сообщений</div></div>
+      <div class="stat"><div class="num serif">27–28 мая</div><div class="lbl">период (2026)</div></div>
+      <div class="stat"><div class="num">~27</div><div class="lbl">символов в среднем</div></div>
+      <div class="stat"><div class="num">441</div><div class="lbl">ответов (49%)</div></div>
+      <div class="stat"><div class="num">22:00</div><div class="lbl">пик активности</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl">пересланных отброшено</div></div>
+    </div>
+    <div class="chart">
+      <div class="bars">
+<div class="bar"><span class="bcount">66</span><div class="barfill" style="--h:59%" title="00:00 — 66"></div><div class="barlbl">00</div></div>
+<div class="bar"><span class="bcount">9</span><div class="barfill" style="--h:8%" title="01:00 — 9"></div><div class="barlbl">01</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="02:00 — 0"></div><div class="barlbl">02</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="03:00 — 0"></div><div class="barlbl">03</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="04:00 — 0"></div><div class="barlbl">04</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="05:00 — 0"></div><div class="barlbl">05</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="06:00 — 0"></div><div class="barlbl">06</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="07:00 — 0"></div><div class="barlbl">07</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="08:00 — 0"></div><div class="barlbl">08</div></div>
+<div class="bar"><span class="bcount">1</span><div class="barfill" style="--h:1%" title="09:00 — 1"></div><div class="barlbl">09</div></div>
+<div class="bar"><span class="bcount">49</span><div class="barfill" style="--h:44%" title="10:00 — 49"></div><div class="barlbl">10</div></div>
+<div class="bar"><span class="bcount">73</span><div class="barfill" style="--h:66%" title="11:00 — 73"></div><div class="barlbl">11</div></div>
+<div class="bar"><span class="bcount">87</span><div class="barfill" style="--h:78%" title="12:00 — 87"></div><div class="barlbl">12</div></div>
+<div class="bar"><span class="bcount">20</span><div class="barfill" style="--h:18%" title="13:00 — 20"></div><div class="barlbl">13</div></div>
+<div class="bar"><span class="bcount">55</span><div class="barfill" style="--h:50%" title="14:00 — 55"></div><div class="barlbl">14</div></div>
+<div class="bar"><span class="bcount">91</span><div class="barfill" style="--h:82%" title="15:00 — 91"></div><div class="barlbl">15</div></div>
+<div class="bar"><span class="bcount">58</span><div class="barfill" style="--h:52%" title="16:00 — 58"></div><div class="barlbl">16</div></div>
+<div class="bar"><span class="bcount">27</span><div class="barfill" style="--h:24%" title="17:00 — 27"></div><div class="barlbl">17</div></div>
+<div class="bar"><span class="bcount">0</span><div class="barfill" style="--h:0%" title="18:00 — 0"></div><div class="barlbl">18</div></div>
+<div class="bar"><span class="bcount">20</span><div class="barfill" style="--h:18%" title="19:00 — 20"></div><div class="barlbl">19</div></div>
+<div class="bar"><span class="bcount">91</span><div class="barfill" style="--h:82%" title="20:00 — 91"></div><div class="barlbl">20</div></div>
+<div class="bar"><span class="bcount">88</span><div class="barfill" style="--h:79%" title="21:00 — 88"></div><div class="barlbl">21</div></div>
+<div class="bar"><span class="bcount">111</span><div class="barfill" style="--h:100%" title="22:00 — 111"></div><div class="barlbl">22</div></div>
+<div class="bar"><span class="bcount">54</span><div class="barfill" style="--h:49%" title="23:00 — 54"></div><div class="barlbl">23</div></div>
+      </div>
+      <div class="chartcap">Сообщения по часам суток (UTC) · наведи на столбик</div>
+    </div>
+    <div class="wk">
+      <div class="day"><b>364</b>среда</div>
+      <div class="day"><b>536</b>четверг</div>
+    </div>
+  </section>
+
+  <section id="verd" class="rv"><div class="sub">12 — Вердикт</div>
+    <h2>Портрет <span class="em serif">одним абзацем</span></h2>
+    <p class="lead">Энергичная собеседница с характером: реагирует моментально, говорит много и коротко, легко скользит между бытовыми темами — от рецептов и оливкового масла до цвета волос и семейных историй. За очередями быстрых реплик — человек с ясными вкусами и привычкой открыто их отстаивать.</p>
+  </section>
+
+  <footer>Сгенерировано автоматически по 900 сообщениям · опубликовано с согласия @baksiich · 28 мая 2026</footer>
+</div>
+
+<script>
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
